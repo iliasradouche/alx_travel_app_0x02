@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Listing, Booking, Review
+from .models import Listing, Booking, Review, Payment
 
 class ListingSerializer(serializers.ModelSerializer):
     class Meta:
@@ -18,3 +18,9 @@ class ReviewSerializer(serializers.ModelSerializer):
         model = Review
         fields = ['id', 'listing', 'user', 'rating', 'comment', 'created_at']
         read_only_fields = ['id', 'created_at']
+
+class PaymentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Payment
+        fields = ['id', 'booking', 'transaction_id', 'chapa_reference', 'amount', 'currency', 'status', 'payment_method', 'created_at', 'updated_at']
+        read_only_fields = ['id', 'transaction_id', 'created_at', 'updated_at']
